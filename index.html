@@ -654,6 +654,9 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 
   message.textContent = "Welcome! You are successfully logged in.";
+  document.getElementById("sellerDashboard").style.display = "block";
+  document.getElementById("registerForm").style.display = "none";
+document.getElementById("loginForm").style.display = "none";
 });
 
 loadVehicles();
