@@ -510,7 +510,38 @@ document.getElementById("sellerForm").addEventListener("submit",function(e) {
  URL.revokeObjectURL(link.href);
 });
 
-renderCars();
+
+async function loadVehicles() {
+  const { data, error } = await supabaseClient
+    .from("vehicles")
+    .select("*")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Vehicle loading error:", error);
+    renderCars();
+    return;
+  }
+
+  vehicles.length = 0;
+
+  data.forEach(car => {
+    vehicles.push({
+      name: `${car.make} ${car.model}`,
+      year: String(car.year),
+      condition: car.condition,
+      category: car.category || "SUV",
+      description: car.description || "Available in Kenya",
+      image: car.image_urls?.[0] || ""
+    });
+  });
+
+  renderCars();
+}
+
+loadVehicles();
+
 </script>
 </body>
 </html>
