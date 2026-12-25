@@ -353,6 +353,39 @@ footer a {color:var(--gold)}
 
 <p id="loginMessage"></p>
 
+<div id="sellerDashboard" style="display:none;background:white;padding:25px;margin-top:25px;">
+  <h2>Seller Dashboard</h2>
+  <p>Welcome to Drive Link Kenya!</p>
+
+  <h3>Advertise your vehicle</h3>
+
+  <form id="vehicleForm">
+    <input id="carMake" placeholder="Vehicle make e.g. Toyota" required>
+
+    <input id="carModel" placeholder="Vehicle model e.g. Prado" required>
+
+    <input id="carYear" type="number" placeholder="Year of manufacture" required>
+
+    <input id="carPrice" type="number" placeholder="Selling price (KSh)" required>
+
+    <input id="carMileage" type="number" placeholder="Mileage (km)">
+
+    <input id="carLocation" placeholder="Location e.g. Nairobi" required>
+
+    <textarea id="carDescription" placeholder="Describe your vehicle"></textarea>
+
+    <button class="gold-btn" type="submit">
+      SUBMIT VEHICLE
+    </button>
+  </form>
+
+  <p id="vehicleMessage"></p>
+
+  <button id="logoutButton" class="gold-btn" type="button">
+    LOG OUT
+  </button>
+</div>
+
 </section>
   
   <div class="section-heading">
