@@ -561,6 +561,28 @@ async function loadVehicles() {
   renderCars();
 }
 
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("registerEmail").value;
+  const password = document.getElementById("registerPassword").value;
+  const message = document.getElementById("registerMessage");
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Registration successful! Check your email to confirm your account.";
+});
+  
 loadVehicles();
 
 </script>
