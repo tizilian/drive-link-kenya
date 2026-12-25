@@ -378,6 +378,14 @@ footer a {color:var(--gold)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
 <script>
+const SUPABASE_URL = "https://vfyalmlyegefsbclazqr.supabase.co";
+
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);  
 const vehicles = [
  {
   name:"Mercedes-Benz C-Class",
