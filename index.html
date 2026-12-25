@@ -659,6 +659,46 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 document.getElementById("loginForm").style.display = "none";
 });
 
+document.getElementById("vehicleForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  const message = document.getElementById("vehicleMessage");
+
+  if (!user) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  const vehicle = {
+    seller_id: user.id,
+    seller_name: user.email,
+    seller_phone: "Not provided",
+    make: document.getElementById("carMake").value,
+    model: document.getElementById("carModel").value,
+    year: Number(document.getElementById("carYear").value),
+    price: Number(document.getElementById("carPrice").value),
+    mileage: Number(document.getElementById("carMileage").value) || null,
+    condition: "Used",
+    location: document.getElementById("carLocation").value,
+    description: document.getElementById("carDescription").value,
+    status: "pending"
+  };
+
+  const { error } = await supabaseClient
+    .from("vehicles")
+    .insert(vehicle);
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Vehicle submitted successfully! Awaiting approval.";
+  document.getElementById("vehicleForm").reset();
+});
+
 loadVehicles();
 
 </script>
