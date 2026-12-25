@@ -599,7 +599,30 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 
   message.textContent = "Registration successful! Check your email to confirm your account.";
 });
+
   
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Signing in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Welcome! You are successfully logged in.";
+});
+
 loadVehicles();
 
 </script>
